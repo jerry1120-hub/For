@@ -8,6 +8,7 @@ const CreateTask = async (req, res) => {
     StartDate,
     EndDate,
     isCompleted,
+    Assigned_by
   } = req.body;
   try {
     const taskExist = await TaskModel.findOne({ projectTitle, Assigned_To });
@@ -23,6 +24,7 @@ const CreateTask = async (req, res) => {
       StartDate,
       EndDate,
       isCompleted,
+      Assigned_by
     });
     const result = await newTask.save();
     res.json({
@@ -32,6 +34,7 @@ const CreateTask = async (req, res) => {
       StartDate: result.StartDate,
       EndDate: result.EndDate,
       description: result.description,
+      Assigned_by: result.Assigned_by
     });
   } catch (error) {
     console.log(error);
@@ -41,7 +44,7 @@ const CreateTask = async (req, res) => {
 
 const GetTask = async (req, res) => {
   try {
-    const dreep = await TaskModel.find().sort({ createdAt: -1 });
+    const dreep = await TaskModel.find().sort({ createdAt: -1 }).populate("Assigned_by")
     res.json(dreep);
   } catch (error) {
     console.log(error);

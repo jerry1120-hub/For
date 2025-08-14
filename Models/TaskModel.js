@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const {ObjectId}= mongoose.Schema.Types;
 const TaskSchema = mongoose.Schema(
   {
     projectTitle: {
@@ -15,6 +16,12 @@ const TaskSchema = mongoose.Schema(
       type: String,
       required: [true, "Input field required"],
       unique: true,
+    },
+    Assigned_by:{
+      type: mongoose.Schema.Types.ObjectId,
+      ref:"User",
+      required:false,
+
     },
     projectLink: {
       type: String,
